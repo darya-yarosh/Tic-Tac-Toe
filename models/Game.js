@@ -59,6 +59,8 @@ class Game {
             STATE.playerList[1].score += 1;
             this.winner = STATE.playerList[1];
             this.status = GAME_STATUSES.ended;
+        } else {
+            this.winner = null;
         }
     }
 
