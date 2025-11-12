@@ -2,29 +2,26 @@ import { Container } from "../js/pixi.mjs";
 
 import { STATE } from "../index.js";
 
-import { SCREEN_SIZE } from "../models/Interface.js";
+import { SCREEN_ORIENTATION_TYPES, SCREEN_SIZE } from "../models/Interface.js";
+import getPositioningPagesComponents from "../models/PositioningPagesComponents.js";
 
-import PlayerEditor, { PlayerEditorData } from "../components/PlayerEditorForm.js";
-import MenuInterface, { MenuInterfaceData } from "../components/MenuInterface.js";
+import PlayerEditor from "../components/PlayerEditorForm.js";
+import MenuInterface from "../components/MenuInterface.js";
 
 export default function DrawMenu(currentStage) {
     currentStage.removeChildren(0);
 
-    const GAP = 24;
     const menuContainer = new Container();
+    const PositioningPagesComponents = getPositioningPagesComponents();
 
-    const firstPlayerPosition = {
-        x: 0,
-        y: SCREEN_SIZE.height/6,
-    };
-    const menuInterfacePosition = {
-        x: PlayerEditorData.width + GAP,
-        y: SCREEN_SIZE.height / 4,
-    };
-    const secondPlayerPosition = {
-        x: menuInterfacePosition.x + MenuInterfaceData.width + GAP,
-        y: SCREEN_SIZE.height/6
-    };
+    const positionsData = SCREEN_SIZE.orientationType === SCREEN_ORIENTATION_TYPES.landscape
+        ? PositioningPagesComponents.menu[SCREEN_ORIENTATION_TYPES.landscape]
+        : PositioningPagesComponents.menu[SCREEN_ORIENTATION_TYPES.portrait];
+
+    console.log("Menu: current positions:", SCREEN_SIZE.orientationType, positionsData);
+    const firstPlayerPosition = positionsData.firstPlayer;
+    const menuInterfacePosition = positionsData.menuInterface;
+    const secondPlayerPosition = positionsData.secondPlayer;
 
     // Game menu
     drawMenuInterface(menuContainer, menuInterfacePosition)
@@ -37,7 +34,6 @@ export default function DrawMenu(currentStage) {
 
     menuContainer.x = SCREEN_SIZE.width /2 - menuContainer.width/2; // до 900px в ширину
     currentStage.addChild(menuContainer)
-    
 }
 
 function drawMenuInterface(currentStage, position) {
