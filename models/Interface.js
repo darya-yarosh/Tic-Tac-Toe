@@ -1,19 +1,15 @@
-const SCREEN_ORIENTATION_TYPES = {
-    lanscape: 'landskape',
+export const SCREEN_ORIENTATION_TYPES = {
+    landscape: 'landscape',
     portrait: 'portrait'
 }
 
 export const SCREEN_SIZE = {
-    width: 
-        window.innerWidth < window.innerHeight
-        ? window.innerHeight
-        : window.innerWidth,
-    height: 
-        window.innerWidth < window.innerHeight
-        ? window.innerWidth
-        : window.innerHeight,
+    width: window.innerWidth,
+    height: window.innerHeight,
     marginPercent: 10,
-    orientationType: SCREEN_ORIENTATION_TYPES.lanscape
+    orientationType: window.innerWidth < 900
+        ? SCREEN_ORIENTATION_TYPES.portrait
+        : SCREEN_ORIENTATION_TYPES.landscape,
 }
 
 export const COLORS = {
