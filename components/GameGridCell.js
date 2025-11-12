@@ -100,10 +100,16 @@ export default class GameGridCell {
         this._symbol.style.fill = GameGridCellData.textColorDefault;
 
         if (this._symbol.text === "") {
+            const actionResult = action();
+            // Обрабатываем ответ события. В случаях, если ответ вернул конкретно false - значит действие не прошло успешно.
+            // Если в ответе ничего или true - то продолжаем выполнять метод.
+            if (actionResult === false) {
+                return;
+            }
+
             const movedPlayer = STATE.playerList[STATE.currentPlayerNum - 1];
             this._sprite.texture = Texture.from(movedPlayer.symbol)
             this._sprite.tint = movedPlayer.tint;
-            action();
         }
     }
 

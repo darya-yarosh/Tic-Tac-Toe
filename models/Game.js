@@ -18,7 +18,7 @@ const GameWinCombinations = [
 
     [[0, 0], [1, 1], [2, 2]],
     [[0, 2], [1, 1], [2, 0]],
-]
+];
 
 class Game {
     constructor() {
@@ -29,6 +29,13 @@ class Game {
 
     playerMove(map, cellIndexes) {
         const [row, column] = cellIndexes;
+        const isEmptyCell = map[row][column] === null;
+
+        if (!isEmptyCell) {
+            // Возвращаем false чтобы обозначить что клетка уже занята
+            return false;
+        }
+
         map[row][column] = map[row][column] === null
                 ? STATE.playerList[STATE.currentPlayerNum - 1].symbol
                 : map[row][column];
