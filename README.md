@@ -3,7 +3,7 @@
 Project on Pixi.JS.
 
 > ### ``Versions``
-> * Project: 0.3.0
+> * Project: 0.4.0
 > * Pixi.JS: 7.3.3
 
 ## Netlify Demo
