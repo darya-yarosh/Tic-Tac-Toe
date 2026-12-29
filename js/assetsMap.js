@@ -19,6 +19,7 @@ const assetsMap = {
         { name: "Heraldic-sun", url: '../assets/PlayerIcons/Heraldic-sun.svg' },
         { name: "Hyena-head", url: '../assets/PlayerIcons/Hyena-head.svg' },
         { name: "Paper-crane", url: '../assets/PlayerIcons/Paper-crane.svg' },
+        { name: "BG", url: '../assets/bg.png' },
     ],
     fonts: [
         { name: "ComicoroRu", url: "../assets/ComicoroRu.ttf" },
