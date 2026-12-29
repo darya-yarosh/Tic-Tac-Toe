@@ -4,6 +4,7 @@ import GameGrid from "../components/GameGrid.js";
 import AlertForm from "../components/general/AlertForm.js";
 import { GameGridCellData } from "../components/GameGridCell.js";
 import Button, { ButtonData } from "../components/general/Button.js";
+import { drawBackground } from "../components/general/Background.js";
 
 import { SCREEN_SIZE } from "../models/Interface.js";
 import Game, { GAME_STATUSES } from "../models/Game.js";
@@ -17,6 +18,8 @@ export function swapCurrentPlayer() {
 
 export default function DrawGame(currentStage) {
     currentStage.removeChildren(0);
+
+    drawBackground(currentStage);
 
     // Start game
     const game = new Game();

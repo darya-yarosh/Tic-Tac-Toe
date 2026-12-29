@@ -7,9 +7,12 @@ import getPositioningPagesComponents from "../models/PositioningPagesComponents.
 
 import PlayerEditor from "../components/PlayerEditorForm.js";
 import MenuInterface from "../components/MenuInterface.js";
+import { drawBackground } from "../components/general/Background.js";
 
 export default function DrawMenu(currentStage) {
     currentStage.removeChildren(0);
+
+    drawBackground(currentStage);
 
     const menuContainer = new Container();
     const PositioningPagesComponents = getPositioningPagesComponents();
