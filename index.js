@@ -7,6 +7,7 @@ import DrawMenu from './pages/MenuPage.js';
 import DrawGame from './pages/GamePage.js';
 
 import assetsMap from './js/assetsMap.js';
+import { activateResizer, deactivateResizer } from "./logic/resizer.js";
 
 const app = new Application({
     width: SCREEN_SIZE.width,
@@ -68,6 +69,9 @@ async function loadAssets() {
 
 const RunApp = () => {
     STATE.currentPage.draw();
+
+    deactivateResizer(app);
+    activateResizer(app);
 }
 
 // Start the game
